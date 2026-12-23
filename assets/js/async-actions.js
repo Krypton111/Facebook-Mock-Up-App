@@ -1,6 +1,9 @@
 document.addEventListener('submit', async (event) => {
-  const form = event.target.closest('form[data-async]');
+  const form = event.target.closest('form');
   if (!form) return;
+  const action = form.getAttribute('action') || '';
+  const kind = action.endsWith('toggle-like.php') ? 'like' : action.endsWith('toggle-save.php') ? 'save' : action.endsWith('comments/create.php') ? 'comment' : null;
+  if (!kind) return;
   event.preventDefault();
   if (form.dataset.busy === '1') return;
   form.dataset.busy = '1';
@@ -16,24 +19,25 @@ document.addEventListener('submit', async (event) => {
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.message || 'That action could not be completed.');
-    if (form.matches('[data-action="like"]')) {
+    if (kind === 'like') {
       const button = form.querySelector('button');
       button.textContent = result.liked ? '♥ Liked' : '♡ Like';
       button.classList.toggle('action-active', result.liked);
-      post.querySelector('[data-like-count]').textContent = Number(result.count).toLocaleString() + ' likes';
-    } else if (form.matches('[data-action="save"]')) {
+      post.querySelector('.post-stats').children[0].textContent = Number(result.count).toLocaleString() + ' likes';
+    } else if (kind === 'save') {
       const button = form.querySelector('button');
       button.textContent = result.saved ? 'Saved' : 'Save';
       button.classList.toggle('action-active', result.saved);
-    } else if (form.matches('[data-action="comment"]')) {
-      const list = post.querySelector('[data-comments]');
+    } else if (kind === 'comment') {
+      let list = post.querySelector('[data-comments]');
+      if (!list) { list = document.createElement('div'); list.dataset.comments = ''; form.before(list); }
       const item = document.createElement('p');
       item.className = 'comment';
       const author = document.createElement('strong');
       author.textContent = result.username;
       item.append(author, document.createTextNode(' ' + result.body));
       list.append(item);
-      post.querySelector('[data-comment-count]').textContent = Number(result.count).toLocaleString() + ' comments';
+      post.querySelector('.post-stats').children[1].textContent = Number(result.count).toLocaleString() + ' comments';
       form.querySelector('input[name="body"]').value = '';
     } else if (form.matches('[data-action="follow"]')) {
       const button = form.querySelector('button');
