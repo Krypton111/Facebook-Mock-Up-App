@@ -7,3 +7,24 @@
 @media(max-width:520px){.feed-main{padding:0 12px}.post-card{margin-bottom:16px}}
 
 .follow-requests{margin:0 0 30px;padding:18px;border:1px solid var(--line);background:var(--paper)}.follow-requests h2{margin-top:0}.follow-request{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.82rem}.follow-request form{display:flex;gap:7px}.profile-button.secondary{background:transparent;color:var(--olive-dark)}.suggestions{margin-top:18px}.suggestion-person{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--feed-line);color:var(--ink);text-decoration:none}.suggestion-avatar{width:34px;height:34px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e8e4da;font:1rem Georgia,serif}.suggestion-avatar img{width:100%;height:100%;object-fit:cover}.suggestion-person strong,.suggestion-person small{display:block}.suggestion-person strong{font-size:.78rem}.suggestion-person small{margin-top:3px;color:var(--muted);font-size:.68rem}@media(max-width:650px){.follow-request{align-items:flex-start;flex-direction:column}}
+
+/* Feed motion: editorial entrances and responsive social feedback */
+@keyframes feed-post-enter{from{opacity:0;transform:translateY(20px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes feed-heart-pop{0%{transform:scale(.75)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.feed-heading{animation:feed-post-enter .65s .08s both}
+.composer{animation:feed-post-enter .65s .16s both;transition:transform .25s,border-color .25s,box-shadow .25s}
+.composer:focus-within{border-color:#d4c9b2;box-shadow:0 16px 42px rgba(42,43,34,.075);transform:translateY(-2px)}
+.post-card{animation:feed-post-enter .65s cubic-bezier(.2,.7,.2,1) both;transition:transform .25s,border-color .25s,box-shadow .25s}
+.post-card:hover{border-color:#d9d2c3;box-shadow:0 15px 38px rgba(42,43,34,.075)}
+.post-image{transition:filter .35s ease}.post-card:hover .post-image{filter:saturate(1.035)}
+.post-actions button,.post-actions a,.comment-form button{transition:color .2s,transform .2s,opacity .2s}
+.post-actions button:hover,.post-actions a:hover{color:var(--gold);transform:translateY(-2px)}
+.post-actions .action-active{animation:feed-heart-pop .28s ease}
+.comment-form input{transition:border-color .2s,box-shadow .2s}.comment-form input:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 3px rgba(89,99,75,.09)}
+.comment-form button:hover{background:var(--olive);transform:translateY(-1px)}
+.feed-aside .aside-card{animation:feed-post-enter .7s .3s both;transition:transform .25s,box-shadow .25s}.feed-aside .aside-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(42,43,34,.08)}
+.suggestion-person{transition:padding .2s,background .2s}.suggestion-person:hover{padding-left:6px;background:rgba(89,99,75,.045)}
+.suggestion-avatar{transition:transform .25s,box-shadow .25s}.suggestion-person:hover .suggestion-avatar{transform:scale(1.07);box-shadow:0 0 0 3px rgba(182,154,101,.17)}
+.file-label{transition:color .2s}.file-label:hover{color:var(--gold)}
+.notice{animation:feed-post-enter .4s ease both}
+@media(prefers-reduced-motion:reduce){.feed-heading,.composer,.post-card,.feed-aside .aside-card,.notice{animation:none!important}.composer,.post-card,.feed-aside .aside-card,.post-image,.post-actions button,.post-actions a,.comment-form button,.suggestion-person,.suggestion-avatar{transition:none!important;transform:none!important}}
