@@ -4,7 +4,7 @@ require_once dirname(__DIR__).'/app/bootstrap.php';
 require_once BASE_PATH.'/app/core/Database.php';
 require_once BASE_PATH.'/app/helpers/security.php';
 require_once BASE_PATH.'/app/services/Mailer.php';
-if(current_user())redirect('../index.php');
+if(current_user())redirect('../feed.php');
 $errors=[];$old=['username'=>'','display_name'=>'','email'=>''];$debugError='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf();
