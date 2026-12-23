@@ -7,7 +7,7 @@
 return [
     'app' => [
         'name' => 'Instabam',
-        'base_url' => 'http://localhost/Instabam',
+        'base_url' => 'http://localhost/PHPMailer_Project',
         'environment' => 'local',
         'debug' => true,
     ],
@@ -24,6 +24,8 @@ return [
     'mail' => [
         'host' => 'smtp.gmail.com',
         'port' => 465,
+        'encryption' => 'ssl',
+        'debug' => 0,
         'username' => 'yourgmail@gmail.com',
         'password' => 'your_gmail_app_password',
         'from_email' => 'yourgmail@gmail.com',
