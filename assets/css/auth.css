@@ -23,3 +23,24 @@ body { min-height:100vh; }
 
 /* Six-digit email verification */
 .otp-input{font-family:Georgia,"Times New Roman",serif!important;font-size:1.8rem!important;letter-spacing:.48em;text-align:center;font-weight:700}.otp-form{gap:20px}
+
+/* Authentication page motion */
+@keyframes auth-card-arrive{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes auth-label-arrive{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
+.auth-shell{animation:auth-card-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.auth-brand{animation:auth-label-arrive .55s .12s both}
+.auth-card{transform-origin:50% 12%;animation:auth-card-arrive .75s .08s cubic-bezier(.2,.7,.2,1) both;transition:box-shadow .3s,border-color .3s}
+.auth-card:hover{border-color:#ddd5c4;box-shadow:0 27px 75px rgba(42,43,34,.10)}
+.auth-title{animation:auth-label-arrive .55s .2s both}
+.auth-subtitle{animation:auth-label-arrive .55s .27s both}
+.auth-form>label,.auth-form>.password-rules{animation:auth-label-arrive .5s both}
+.auth-form>label:nth-child(1){animation-delay:.2s}.auth-form>label:nth-child(2){animation-delay:.27s}.auth-form>label:nth-child(3){animation-delay:.34s}.auth-form>label:nth-child(4){animation-delay:.41s}
+.auth-form input{transition:border-color .2s,box-shadow .2s,transform .2s,background .2s}
+.auth-form input:focus{transform:translateY(-1px);background:#fff}
+.auth-button{position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s,background .22s}
+.auth-button:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(66,75,55,.18)}
+.auth-button:active{transform:translateY(1px) scale(.99)}
+.auth-switch,.auth-foot{animation:auth-card-arrive .55s .45s both}
+.alert{animation:auth-card-arrive .4s ease both}
+.password-rules li{transition:color .2s,transform .2s}.password-rules li.is-valid{transform:translateX(3px)}
+.otp-input{transition:letter-spacing .25s,box-shadow .25s}.otp-input:focus{letter-spacing:.56em}
