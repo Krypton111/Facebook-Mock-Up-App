@@ -1,0 +1,4 @@
+<?php ob_start(); ?><span class="eyebrow">Welcome back</span><h1 class="auth-title">Sign in</h1><p class="auth-subtitle">Pick up right where your people are.</p>
+<?php if($error): ?><div class="alert" role="alert"><?= e($error) ?></div><?php endif; ?>
+<form method="post" action="login.php" class="auth-form"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><label>Email address<input type="email" name="email" autocomplete="email" value="<?= e($email) ?>" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="auth-button" type="submit">Sign in</button></form><p class="auth-switch">New to Instabam? <a href="register.php">Create an account</a></p>
+<?php $content=ob_get_clean();require __DIR__.'/layout.php'; ?>
