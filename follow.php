@@ -27,6 +27,9 @@ if($check->fetchColumn()){
   $pdo->prepare("DELETE FROM follows WHERE follower_id=:me AND followed_id=:them")->execute(['me'=>$me,'them'=>$target]);
 }else{
   if((int)$person['is_private']){
+    $pending=$pdo->prepare("SELECT 1 FROM follow_requests WHERE requester_id=:me AND target_id=:them");$pending->execute(['me'=>$me,'them'=>$target]);
+    if($pending->fetchColumn()){$pdo->prepare("DELETE FROM follow_requests WHERE requester_id=:me AND target_id=:them")->execute(['me'=>$me,'them'=>$target]);redirect($back);}
+
     $pdo->prepare("INSERT IGNORE INTO follow_requests(requester_id,target_id) VALUES(:me,:them)")->execute(['me'=>$me,'them'=>$target]);
   }else{
     $pdo->prepare("INSERT IGNORE INTO follows(follower_id,followed_id) VALUES(:me,:them)")->execute(['me'=>$me,'them'=>$target]);
