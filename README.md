@@ -1,25 +1,30 @@
 # Instabam
 
-A PHP and MySQL social networking application inspired by modern photo-sharing platforms. Built for local development with XAMPP, Composer, and phpMyAdmin.
+A PHP and MySQL social networking application built for local development with XAMPP, Composer, and phpMyAdmin.
 
 ## Technology
 - PHP 8.1+
 - MySQL / MariaDB
 - PDO with prepared statements
-- Composer
-- PHPMailer for transactional email
+- Composer and PHPMailer
 - HTML, CSS, and JavaScript
 
 ## Local setup
-1. Clone this repository into your XAMPP `htdocs` directory.
-2. From the project directory, run `composer install`.
-3. Copy `config.example.php` to `config.php` and fill in your local database and SMTP settings. Never commit `config.php`.
+1. Clone the repository into `C:\xampp\htdocs\PHPMailer_Project`.
+2. Run `composer install` from the project directory.
+3. Copy `config.example.php` to `config.php` and enter your local database and SMTP settings. Never commit `config.php`.
 4. Start Apache and MySQL in XAMPP.
-5. Create a database named `instabam` in phpMyAdmin and import `database/instabam.sql`.
-6. Open the project in your browser, for example `http://localhost/Instabam/`.
+5. In phpMyAdmin, import `database/instabam.sql`. The full schema includes email verification tokens and private-account follow requests.
+6. Open `http://localhost/PHPMailer_Project/`.
 
-## Project status
-The repository currently contains the initial application foundation, database schema, and responsive welcome screen. Authentication and social features will be implemented in subsequent phases.
+## Updating an existing database
+After pulling newer application changes, select the `instabam` database in phpMyAdmin and import `database/migrations/002_follow_requests.sql`. It safely creates any missing email-verification and follow-request tables without deleting existing accounts or posts. Do not drop or recreate your database.
+
+## Included features
+- Registration, login, and email verification
+- Feed, image posts, likes, saves, and comments
+- Profiles, profile editing, public follows, and private follow requests
+- Account dashboard and activity overview
 
 ## Security notes
 - Keep real credentials in the ignored local `config.php` file.
