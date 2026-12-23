@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/app/bootstrap.php';require_once BASE_PATH.'/app/core/Database.php';require_once BASE_PATH.'/app/helpers/security.php';
-if(current_user())redirect('../index.php');$error='';$email='';
+if(current_user())redirect('../feed.php');$error='';$email='';
 if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$email=trim((string)($_POST['email']??''));$password=(string)($_POST['password']??'');
  if(!filter_var($email,FILTER_VALIDATE_EMAIL)||$password==='')$error='Enter your email and password.';
  else try{$pdo=Database::connection($config['database']);$q=$pdo->prepare('SELECT id,username,email,password_hash,display_name,email_verified_at FROM users WHERE email=:email LIMIT 1');$q->execute(['email'=>$email]);$user=$q->fetch();
