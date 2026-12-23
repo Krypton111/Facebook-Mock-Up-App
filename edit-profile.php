@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/app/bootstrap.php';
+require_once BASE_PATH.'/app/core/Database.php';
+$user=current_user();if(!$user)redirect('auth/login.php');
+$pdo=Database::connection($config['database']);
+$q=$pdo->prepare("SELECT username,display_name,bio,avatar_path,is_private FROM users WHERE id=:id");$q->execute(['id'=>$user['id']]);$profile=$q->fetch();$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verify_csrf();$display=trim((string)($_POST['display_name']??''));$bio=trim((string)($_POST['bio']??''));$private=isset($_POST['is_private'])?1:0;
+ if($display===''||mb_strlen($display)>80||mb_strlen($bio)>160)$error='Display name is required and the bio must be 160 characters or fewer.';
+ else{$avatar=$profile['avatar_path'];
+ if(isset($_FILES['avatar'])&&$_FILES['avatar']['error']!==UPLOAD_ERR_NO_FILE){$file=$_FILES['avatar'];$mime=$file['error']===UPLOAD_ERR_OK?mime_content_type($file['tmp_name']):'';$types=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp'];
+ if($file['error']!==UPLOAD_ERR_OK||!isset($types[$mime])||$file['size']>5242880||!getimagesize($file['tmp_name']))$error='Choose a JPG, PNG, or WEBP image under 5 MB.';
+ else{$dir=BASE_PATH.'/public/uploads/avatars';if(!is_dir($dir))mkdir($dir,0755,true);$name=bin2hex(random_bytes(16)).'.'.$types[$mime];if(move_uploaded_file($file['tmp_name'],$dir.'/'.$name))$avatar='public/uploads/avatars/'.$name;else $error='Could not save the profile photo.';}}
+ if($error===''){$save=$pdo->prepare("UPDATE users SET display_name=:d,bio=:b,avatar_path=:a,is_private=:p WHERE id=:id");$save->execute(['d'=>$display,'b'=>$bio===''?null:$bio,'a'=>$avatar,'p'=>$private,'id'=>$user['id']]);$_SESSION['user']['display_name']=$display;redirect('profile.php');}}
+}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit profile · Instabam</title><link rel="stylesheet" href="assets/css/app.css"><link rel="stylesheet" href="assets/css/profile.css"></head><body><div class="page"><header class="topbar"><a class="brand" href="feed.php"><span class="brand-mark">i.</span><span>Instabam</span></a><a class="nav-link" href="profile.php">Back to profile</a></header><main class="edit-wrap"><span class="eyebrow">Make it yours</span><h1>Edit your profile<span>.</span></h1><?php if($error):?><p class="profile-error"><?=e($error)?></p><?php endif;?><form class="edit-form" method="post" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<?=e(csrf_token())?>"><label>Username<input value="<?=e($profile['username'])?>" disabled></label><label>Display name<input name="display_name" maxlength="80" value="<?=e((string)($_POST['display_name']??$profile['display_name']))?>" required></label><label>Bio<textarea name="bio" maxlength="160" rows="4"><?=e((string)($_POST['bio']??$profile['bio']))?></textarea><small>Up to 160 characters.</small></label><label>Profile photo<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG, or WEBP · 5 MB maximum.</small></label><label class="privacy-choice"><input type="checkbox" name="is_private" value="1" <?=$profile['is_private']?'checked':''?>> Make my account private</label><button class="nav-button" type="submit">Save changes</button></form></main><footer class="footer">Instabam · Made for moments worth keeping.</footer></div></body></html>
