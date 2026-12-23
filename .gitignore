@@ -1,9 +1,30 @@
-# Private SMTP credentials
-config.php
 
-# Composer dependencies
+# Dependencies
 /vendor/
 
-# Environment and local configuration
+# Environment and sensitive configuration
 .env
 .env.*
+!.env.example
+config.php
+
+# User-uploaded files
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
