@@ -24,6 +24,7 @@ After pulling newer application changes, select the `instabam` database in phpMy
 - Registration, login, and email verification
 - Feed, image posts, likes, saves, and comments
 - Profiles, profile editing, public follows, and private follow requests
+- Private one-to-one messaging with live message updates and unread activity notifications
 - Account dashboard and activity overview
 
 ## Security notes
