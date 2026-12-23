@@ -19,10 +19,17 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $pdo=null;
   try{
    $pdo=Database::connection($config['database']);
-   $q=$pdo->prepare('SELECT id FROM users WHERE username=:username OR email=:email LIMIT 1');
-   $q->execute(['username'=>$old['username'],'email'=>$old['email']]);
-   if($q->fetch())$errors[]='That username or email is already registered.';
-   else{
+   // Check each field separately so users receive a clear, useful message.
+   // The users table also has UNIQUE indexes, which protect against simultaneous registrations.
+   $q=$pdo->prepare('SELECT id FROM users WHERE username=:username LIMIT 1');
+   $q->execute(['username'=>$old['username']]);
+   $usernameTaken=(bool)$q->fetch();
+   $q=$pdo->prepare('SELECT id FROM users WHERE email=:email LIMIT 1');
+   $q->execute(['email'=>$old['email']]);
+   $emailTaken=(bool)$q->fetch();
+   if($usernameTaken)$errors[]='That username is already taken. Please choose another one.';
+   if($emailTaken)$errors[]='That email address is already registered. Please use another email or sign in.';
+   if(!$usernameTaken&&!$emailTaken){
     $pdo->beginTransaction();
     $q=$pdo->prepare('INSERT INTO users(username,email,password_hash,display_name) VALUES(:u,:e,:p,:d)');
     $q->execute(['u'=>$old['username'],'e'=>$old['email'],'p'=>password_hash($password,PASSWORD_DEFAULT),'d'=>$old['display_name']]);
@@ -38,7 +45,19 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
      redirect('verify.php?email='.urlencode($old['email']));
     }catch(Throwable $mailError){error_log('Instabam verification email failed: '.$mailError->getMessage());redirect('registered.php?mail=unavailable');}
    }
-  }catch(PDOException $ex){if($pdo instanceof PDO&&$pdo->inTransaction())$pdo->rollBack();error_log('Instabam registration error: '.$ex->getMessage());if(!empty($config['app']['debug']))$debugError=$ex->getMessage();$errors[]='Registration could not be completed. Please try again.';}
+  }catch(PDOException $ex){
+   if($pdo instanceof PDO&&$pdo->inTransaction())$pdo->rollBack();
+   error_log('Instabam registration error: '.$ex->getMessage());
+   if((string)$ex->getCode()==='23000'){
+    $detail=strtolower($ex->getMessage());
+    if(str_contains($detail,'username'))$errors[]='That username is already taken. Please choose another one.';
+    elseif(str_contains($detail,'email'))$errors[]='That email address is already registered. Please use another email or sign in.';
+    else $errors[]='Those account details are already in use. Please check your username and email.';
+   }else{
+    if(!empty($config['app']['debug']))$debugError=$ex->getMessage();
+    $errors[]='Registration could not be completed. Please try again.';
+   }
+  }
  }
 }
 $title='Create account';require BASE_PATH.'/views/auth/register.php';
