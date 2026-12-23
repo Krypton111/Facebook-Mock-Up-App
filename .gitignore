@@ -1,0 +1,9 @@
+# Private SMTP credentials
+config.php
+
+# Composer dependencies
+/vendor/
+
+# Environment and local configuration
+.env
+.env.*
