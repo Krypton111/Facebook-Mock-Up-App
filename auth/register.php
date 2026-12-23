@@ -5,7 +5,7 @@ require_once BASE_PATH.'/app/core/Database.php';
 require_once BASE_PATH.'/app/helpers/security.php';
 require_once BASE_PATH.'/app/services/Mailer.php';
 if(current_user())redirect('../index.php');
-$errors=[];$old=['username'=>'','display_name'=>'','email'=>''];
+$errors=[];$old=['username'=>'','display_name'=>'','email'=>''];$debugError='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf();foreach($old as $key=>$_)$old[$key]=trim((string)($_POST[$key]??''));$password=(string)($_POST['password']??'');$confirm=(string)($_POST['password_confirmation']??'');
  if(!preg_match('/^[a-zA-Z0-9._]{3,30}$/',$old['username']))$errors[]='Username must be 3–30 characters and use letters, numbers, dots, or underscores.';
@@ -22,7 +22,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     try{Mailer::send($config['mail'],$old['email'],$old['display_name'],'Verify your Instabam email','<p>Welcome to Instabam, '.e($old['display_name']).'!</p><p><a href="'.e($url).'">Verify your email address</a>. This link expires in 24 hours.</p>','Welcome to Instabam! Verify your email: '.$url);redirect('registered.php');}
     catch(Throwable $mailError){error_log('Instabam verification email failed: '.$mailError->getMessage());redirect('registered.php?mail=unavailable');}
    }
-  }catch(PDOException $ex){if($pdo instanceof PDO&&$pdo->inTransaction())$pdo->rollBack();error_log('Instabam registration error: '.$ex->getMessage());$errors[]='Registration could not be completed. Please try again.';}
+  }catch(PDOException $ex){if($pdo instanceof PDO&&$pdo->inTransaction())$pdo->rollBack();error_log('Instabam registration error: '.$ex->getMessage());if(!empty($config['app']['debug']))$debugError=$ex->getMessage();$errors[]='Registration could not be completed. Please try again.';}
  }
 }
 $title='Create account';require BASE_PATH.'/views/auth/register.php';
