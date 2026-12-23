@@ -62,3 +62,22 @@ h1 { max-width:650px; margin:25px 0 22px; font-family:Georgia,"Times New Roman",
 
 /* Decorative feed preview: presentation only, not selectable or draggable */
 .preview,.preview *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}.preview{cursor:default}.preview img{-webkit-user-drag:none}
+
+/* Instabam site-wide motion language */
+@keyframes ib-fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ib-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes ib-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes ib-glow{0%,100%{opacity:.55;filter:blur(42px)}50%{opacity:.9;filter:blur(55px)}}
+@keyframes ib-sheen{0%,72%,100%{background-position:180% 0}28%{background-position:-80% 0}}
+@keyframes ib-ring{0%,100%{box-shadow:0 0 0 0 rgba(182,154,101,0)}50%{box-shadow:0 0 0 7px rgba(182,154,101,.10)}}
+.topbar{animation:ib-fade-in .55s ease both}
+.brand{transition:transform .25s ease,color .25s}.brand:hover{transform:translateY(-2px)}
+.brand-mark{transition:transform .35s ease,background .35s,color .35s}.brand:hover .brand-mark{transform:rotate(-12deg);background:var(--olive-dark);color:var(--paper)}
+.nav-link{position:relative}.nav-link::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--gold);transition:right .25s ease}.nav-link:hover::after{right:0}
+.nav-button{position:relative;overflow:hidden}.nav-button:active{transform:translateY(1px) scale(.985)}
+.hero-copy,.hero h1,.features,.hero-cta,.welcome-note{animation:ib-fade-up .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero-copy{animation-delay:.16s}.features{animation-delay:.23s}.hero-cta{animation-delay:.3s}.welcome-note{animation-delay:.38s}
+.preview-wrap{animation:ib-fade-up .9s .18s cubic-bezier(.2,.7,.2,1) both}.preview-glow{animation:ib-glow 7s ease-in-out infinite}.preview{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.preview-wrap:hover .preview{transform:rotate(0) translateY(-5px);box-shadow:0 30px 80px rgba(42,43,34,.14)}.art-card{animation:ib-drift 6s ease-in-out infinite}
+.footer{animation:ib-fade-in .8s .35s both}
+:where(a,button,input,textarea,select):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
