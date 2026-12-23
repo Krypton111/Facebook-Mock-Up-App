@@ -28,3 +28,4 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 require_once BASE_PATH . '/app/helpers/escape.php';
+require_once BASE_PATH . '/app/helpers/security.php';
