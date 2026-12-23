@@ -17,3 +17,6 @@ body { min-height:100vh; }
 .alert p { margin:4px 0; }
 .auth-foot { margin-top:22px; color:#929187; text-align:center; font-size:.73rem; letter-spacing:.025em; }
 @media(max-width:480px) { .auth-shell { padding-top:28px; } .auth-card { padding:29px 22px 27px; } .auth-title { font-size:2.25rem; } }
+
+/* Registration usability */
+.password-field{position:relative;display:block}.password-field input{padding-right:66px}.password-toggle{position:absolute;top:50%;right:10px;transform:translateY(-50%);padding:5px 7px;border:0;color:var(--olive-dark);background:transparent;font-size:.75rem;font-weight:750;cursor:pointer}.password-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.field-hint{color:var(--muted);font-size:.72rem;font-weight:400;line-height:1.45}.password-rules{display:grid;gap:7px;margin:-7px 0 0;padding:12px 14px;border:1px solid var(--line);background:#f8f7f1;list-style:none}.password-rules li{color:var(--muted);font-size:.76rem}.password-rules li::before{content:"○";display:inline-block;width:19px;color:#9b9b90}.password-rules li.is-valid{color:var(--olive-dark)}.password-rules li.is-valid::before{content:"✓";color:var(--olive)}.debug-details{margin-top:9px;font-size:.76rem}.debug-details summary{cursor:pointer;font-weight:700}.debug-details code{display:block;margin-top:7px;overflow-wrap:anywhere;white-space:normal}
