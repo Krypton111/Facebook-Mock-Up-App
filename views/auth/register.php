@@ -1,10 +1,16 @@
 <?php ob_start(); ?><span class="eyebrow">Join the community</span><h1 class="auth-title">Create your account</h1><p class="auth-subtitle">Your people and your moments are waiting.</p>
-<?php if($errors): ?><div class="alert" role="alert"><?php foreach($errors as $item): ?><p><?= e($item) ?></p><?php endforeach; ?></div><?php endif; ?>
+<?php if($errors): ?><div class="alert" role="alert"><?php foreach($errors as $item): ?><p><?= e($item) ?></p><?php endforeach; ?><?php if(!empty($debugError)): ?><details class="debug-details"><summary>Local diagnostic details</summary><code><?= e($debugError) ?></code></details><?php endif; ?></div><?php endif; ?>
 <form method="post" action="register.php" class="auth-form"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
 <label>Display name<input name="display_name" maxlength="80" autocomplete="name" value="<?= e($old['display_name']) ?>" required></label>
-<label>Username<input name="username" maxlength="30" autocomplete="username" value="<?= e($old['username']) ?>" pattern="[A-Za-z0-9._]{3,30}" required></label>
+<label>Username<input name="username" maxlength="30" autocomplete="username" value="<?= e($old['username']) ?>" pattern="[A-Za-z0-9._]{3,30}" required><small class="field-hint">3–30 characters. Letters, numbers, periods, and underscores.</small></label>
 <label>Email address<input type="email" name="email" autocomplete="email" value="<?= e($old['email']) ?>" required></label>
-<label>Password<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
-<label>Confirm password<input type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label>
+<label>Password<span class="password-field"><input id="register-password" type="password" name="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+<ul class="password-rules" aria-label="Password requirements"><li data-rule="length">At least 8 characters</li><li data-rule="letter">At least one letter</li><li data-rule="number">At least one number</li></ul>
+<label>Confirm password<span class="password-field"><input id="register-password-confirm" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="register-password-confirm" aria-label="Show confirm password" aria-pressed="false">Show</button></span></label>
 <button class="auth-button" type="submit">Create account</button></form><p class="auth-switch">Already have an account? <a href="login.php">Sign in</a></p>
+<script>
+document.querySelectorAll('[data-password-toggle]').forEach(function(button){button.addEventListener('click',function(){var field=document.getElementById(button.dataset.passwordToggle);var reveal=field.type==='password';field.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show';button.setAttribute('aria-label',reveal?'Hide password':'Show password');button.setAttribute('aria-pressed',String(reveal));});});
+var password=document.getElementById('register-password');
+if(password){var rules={length:function(v){return v.length>=8;},letter:function(v){return /[A-Za-z]/.test(v);},number:function(v){return /[0-9]/.test(v);}};password.addEventListener('input',function(){Object.keys(rules).forEach(function(key){var item=document.querySelector('[data-rule="'+key+'"]');var valid=rules[key](password.value);item.classList.toggle('is-valid',valid);item.setAttribute('aria-label',(valid?'Met: ':'Not met: ')+item.textContent.replace(/^✓ /,''));});});}
+</script>
 <?php $content=ob_get_clean();require __DIR__.'/layout.php'; ?>
