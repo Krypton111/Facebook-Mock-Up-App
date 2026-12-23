@@ -61,3 +61,5 @@ h1 { max-width: 650px; margin: 22px 0 18px; font-size: clamp(3.2rem, 7vw, 5.9rem
   h1 { font-size: 3.4rem; }
   .post-art { min-height: 260px; }
 }
+
+.top-actions{display:flex;align-items:center;gap:14px}.top-actions form{margin:0}.nav-link{color:#6551bd;font-size:.88rem;font-weight:700}.nav-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:0;border-radius:11px;color:#fff;background:linear-gradient(110deg,var(--violet),#bd5dc6,var(--pink));font:inherit;font-size:.86rem;font-weight:750;cursor:pointer}.hero-cta{display:flex;align-items:center;gap:20px;margin-top:28px}.welcome-note{margin-top:28px;padding:14px 16px;border:1px solid #e8e1ff;border-radius:12px;color:#594b79;background:#f7f4ff;font-size:.9rem}
