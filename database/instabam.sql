@@ -113,19 +113,6 @@ CREATE TABLE notifications (
   INDEX idx_notifications_inbox (recipient_id, is_read, created_at)
 ) ENGINE=InnoDB;
 
-USE instabam;
-
-CREATE TABLE email_verification_tokens (
-  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  user_id BIGINT UNSIGNED NOT NULL,
-  token_hash CHAR(64) NOT NULL UNIQUE,
-  expires_at DATETIME NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_email_tokens_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  INDEX idx_email_tokens_expiry (expires_at)
-) ENGINE=InnoDB;
-
-
 -- Required by email verification and private-account follow requests.
 CREATE TABLE IF NOT EXISTS email_verification_tokens (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
