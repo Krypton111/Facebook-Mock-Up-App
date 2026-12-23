@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/app/bootstrap.php';
+require_once BASE_PATH.'/app/core/Database.php';
+$user=current_user(); if(!$user) redirect('auth/login.php');
+$pdo=Database::connection($config['database']);
+$username=trim((string)($_GET['u']??$user['username']));
+$stmt=$pdo->prepare("SELECT id,username,display_name,bio,avatar_path,is_private FROM users WHERE username=:username");
+$stmt->execute(['username'=>$username]); $profile=$stmt->fetch();
+if(!$profile){http_response_code(404);exit('Profile not found.');}
+$isOwner=(int)$profile['id']===(int)$user['id'];
+$check=$pdo->prepare("SELECT 1 FROM follows WHERE follower_id=:me AND followed_id=:them");
+$check->execute(['me'=>$user['id'],'them'=>$profile['id']]);$following=(bool)$check->fetchColumn();
+$count=$pdo->prepare("SELECT (SELECT COUNT(*) FROM posts WHERE user_id=:p) posts,(SELECT COUNT(*) FROM follows WHERE followed_id=:f) followers,(SELECT COUNT(*) FROM follows WHERE follower_id=:g) following");
+$count->execute(['p'=>$profile['id'],'f'=>$profile['id'],'g'=>$profile['id']]);$counts=$count->fetch();
+$canView=$isOwner||!(int)$profile['is_private']||$following;$posts=[];
+if($canView){$q=$pdo->prepare("SELECT id,caption,media_path FROM posts WHERE user_id=:id ORDER BY created_at DESC");$q->execute(['id'=>$profile['id']]);$posts=$q->fetchAll();}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e($profile['display_name'])?> · Instabam</title><link rel="stylesheet" href="assets/css/app.css"><link rel="stylesheet" href="assets/css/profile.css"></head><body><div class="page"><header class="topbar"><a class="brand" href="feed.php"><span class="brand-mark">i.</span><span>Instabam</span></a><nav class="top-actions"><a class="nav-link" href="feed.php">The feed</a><a class="nav-link" href="profile.php">My profile</a></nav></header><main class="profile-wrap"><section class="profile-head"><div class="profile-avatar"><?php if($profile['avatar_path']):?><img src="<?=e($profile['avatar_path'])?>" alt="Profile photo"><?php else:?><?=e(strtoupper(substr($profile['display_name'],0,1)))?><?php endif;?></div><div><div class="profile-title"><h1><?=e($profile['username'])?></h1><?php if($isOwner):?><a class="profile-button" href="edit-profile.php">Edit profile</a><?php else:?><form method="post" action="follow.php"><input type="hidden" name="_csrf" value="<?=e(csrf_token())?>"><input type="hidden" name="user_id" value="<?=(int)$profile['id']?>"><button class="profile-button" type="submit"><?=$following?'Unfollow':'Follow'?></button></form><?php endif;?></div><div class="profile-counts"><span><b><?=number_format((int)$counts['posts'])?></b> posts</span><span><b><?=number_format((int)$counts['followers'])?></b> followers</span><span><b><?=number_format((int)$counts['following'])?></b> following</span></div><strong><?=e($profile['display_name'])?></strong><p class="profile-bio"><?=nl2br(e((string)$profile['bio']))?></p></div></section><section class="profile-posts"><h2>Moments</h2><?php if(!$canView):?><div class="profile-empty"><h3>This account is private</h3><p>Follow this account to see its moments.</p></div><?php elseif(!$posts):?><div class="profile-empty"><h3>No moments yet</h3><p>Shared posts will appear here.</p></div><?php else:?><div class="post-grid"><?php foreach($posts as $post):?><a class="profile-post" href="feed.php#post-<?= (int)$post['id']?>"><img src="<?=e($post['media_path'])?>" alt="<?=e((string)$post['caption'])?>"></a><?php endforeach;?></div><?php endif;?></section></main><footer class="footer">Instabam · Made for moments worth keeping.</footer></div></body></html>
