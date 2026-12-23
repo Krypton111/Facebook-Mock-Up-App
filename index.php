@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/app/bootstrap.php';
 $appName=$config['app']['name']??'Instabam';
 $user=$_SESSION['user']??null;
+if($user){header('Location: feed.php');exit;}
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9fc"><meta name="description" content="Instabam — a place for the moments, people, and stories worth sharing."><title><?= e($appName) ?> — Your world, in the moment</title><link rel="stylesheet" href="assets/css/app.css"></head><body><div class="page">
 <header class="topbar"><a class="brand" href="./" aria-label="Instabam home"><span class="brand-mark">i.</span><span><?= e($appName) ?></span></a><nav class="top-actions"><?php if($user): ?><span class="top-note">Signed in as @<?= e($user['username']) ?></span><form method="post" action="auth/logout.php"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><button class="nav-button" type="submit">Sign out</button></form><?php else: ?><a class="nav-link" href="auth/login.php">Sign in</a><a class="nav-button" href="auth/register.php">Create account</a><?php endif; ?></nav></header>
