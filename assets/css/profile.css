@@ -6,3 +6,23 @@
 @media(max-width:650px){.profile-wrap{padding:0 12px}.profile-head{padding-left:8px;padding-right:8px}}
 
 .follow-requests{margin:0 0 30px;padding:18px;border:1px solid var(--line);background:var(--paper)}.follow-requests h2{margin-top:0}.follow-request{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.82rem}.follow-request form{display:flex;gap:7px}.profile-button.secondary{background:transparent;color:var(--olive-dark)}.suggestions{margin-top:18px}.suggestion-person{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--feed-line);color:var(--ink);text-decoration:none}.suggestion-avatar{width:34px;height:34px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e8e4da;font:1rem Georgia,serif}.suggestion-avatar img{width:100%;height:100%;object-fit:cover}.suggestion-person strong,.suggestion-person small{display:block}.suggestion-person strong{font-size:.78rem}.suggestion-person small{margin-top:3px;color:var(--muted);font-size:.68rem}@media(max-width:650px){.follow-request{align-items:flex-start;flex-direction:column}}
+
+/* Profile and edit-profile motion */
+@keyframes profile-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes profile-avatar-in{from{opacity:0;transform:scale(.82) rotate(-7deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.profile-wrap{animation:profile-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.profile-avatar{animation:profile-avatar-in .75s .12s cubic-bezier(.2,.7,.2,1) both;transition:box-shadow .3s,transform .3s}
+.profile-avatar:hover{transform:scale(1.035);box-shadow:0 0 0 6px rgba(182,154,101,.15)}
+.profile-title,.profile-counts,.profile-bio{animation:profile-arrive .55s .2s both}
+.profile-button{transition:transform .2s,background .2s,box-shadow .2s}.profile-button:hover{transform:translateY(-2px);background:var(--olive);box-shadow:0 7px 17px rgba(66,75,55,.13)}
+.profile-posts{animation:profile-arrive .65s .28s both}
+.profile-post{position:relative;display:block}.profile-post img{display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s}.profile-post:hover img{transform:scale(1.055);filter:saturate(1.12)}
+.profile-post::after{content:"";position:absolute;inset:0;border:1px solid rgba(182,154,101,0);transition:border-color .25s,background .25s;pointer-events:none}.profile-post:hover::after{border-color:rgba(182,154,101,.8);background:rgba(37,40,33,.035)}
+.profile-empty,.follow-requests{animation:profile-arrive .55s .2s both}
+.follow-request{transition:background .2s,padding .2s}.follow-request:hover{padding-left:7px;background:rgba(89,99,75,.04)}
+.edit-wrap{animation:profile-arrive .65s cubic-bezier(.2,.7,.2,1) both}
+.edit-form{animation:profile-arrive .7s .12s both;transition:box-shadow .25s,border-color .25s}
+.edit-form:focus-within{border-color:#d9d1c0;box-shadow:0 15px 38px rgba(42,43,34,.065)}
+.edit-form input:not([type=checkbox]),.edit-form textarea{transition:border-color .2s,box-shadow .2s,transform .2s}
+.edit-form input:focus,.edit-form textarea:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 3px rgba(89,99,75,.09);transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.profile-wrap,.profile-avatar,.profile-title,.profile-counts,.profile-bio,.profile-posts,.profile-empty,.follow-requests,.edit-wrap,.edit-form{animation:none!important}.profile-avatar,.profile-button,.profile-post img,.profile-post::after,.follow-request,.edit-form,.edit-form input,.edit-form textarea{transition:none!important;transform:none!important}}
