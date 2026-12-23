@@ -65,6 +65,7 @@ function dashboard_activity_label(array $item): string {
   <a class="dash-side-link" href="feed.php#share"><span>＋</span> Share a moment</a>
   <a class="dash-side-link" href="profile.php"><span>◎</span> My profile</a>
   <a class="dash-side-link" href="edit-profile.php"><span>✎</span> Edit profile</a>
+  <a class="dash-side-link" href="messages.php"><span>✉</span> Messages</a>
  </nav>
  <span class="dash-side-label">YOUR COLLECTION</span>
  <nav class="dash-side-nav" aria-label="Personal collection">
